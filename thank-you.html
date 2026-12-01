@@ -1,40 +1,56 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-ZA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Got It | Barahbasha</title>
+  <link rel="icon" href="barahbasha-logo-512.png">
   <style>
-    :root { --bg: #0c0d11; --text: #eef3ff; --muted: #a8b2c6; --line: rgba(255,255,255,.09); --accent: #4ea1ff; --accent2: #8bc5ff; --highlight: #dbeafe; }
+    :root { --bg: #060e15; --card: #0c1924; --text: #f0f5f7; --muted: #9fb4c0; --line: #1f3947; --gold: #d4af37; --gold2: #f4d984; --teal: #0e7a6b; }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top, rgba(78,161,255,.16), transparent 32%), linear-gradient(180deg, #0a0b10, #0d1117); color: var(--text); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(700px, calc(100% - 32px)); margin: auto; padding: 56px 0; }
-    .card { background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
-    h1 { font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.1; letter-spacing: -.04em; margin: 0 0 12px; }
-    p { color: var(--muted); }
-    .button { display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.1rem; border-radius: 12px; border: 1px solid rgba(78,161,255,.4); background: rgba(78,161,255,.12); color: var(--highlight); font-weight: 700; margin-top: 16px; margin-right: 10px; }
-    .button.primary { background: linear-gradient(135deg, var(--accent), #2e7ae6); color: #fff; border: 0; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: radial-gradient(circle at top, #0e293a 0%, var(--bg) 52%); color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; align-items: center; }
+    a { color: var(--gold2); text-decoration: none; }
+    .container { width: min(680px, calc(100% - 32px)); margin: auto; padding: 40px 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 32px; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    .badge { display: inline-block; background: var(--teal); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -.03em; margin: 0 0 12px; }
+    p { color: var(--muted); margin: 0 0 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 18px; border-radius: 999px; border: 1px solid var(--gold); background: transparent; color: var(--text); font-weight: 800; font-size: 14px; }
+    .btn:hover { background: rgba(212,175,55,.12); }
+    .btn.primary { background: var(--gold); color: #081219; border: 0; }
+    .btn.primary:hover { background: var(--gold2); }
   </style>
 </head>
 <body>
   <main class="container">
     <div class="card">
-      <h1 id="ty-title">Received — I'll follow up directly.</h1>
-      <p id="ty-copy">I'm Dustin at Barahbasha. If you just completed an audit checkout or logged local interest, I'll review your details and reach out directly.</p>
-      <p>Want to send your Google Business Profile link or ask a quick question right away? Reach me at <strong style="color:var(--highlight);">marketing@barahbasha.co.za</strong> or on WhatsApp.</p>
-      <div>
-        <a class="button primary" href="https://wa.me/p/38387236564255774/27713793251">Message on WhatsApp</a>
-        <a class="button" href="/">Back to Barahbasha</a>
+      <span class="badge" id="ty-badge">Confirmed &bull; Barahbasha</span>
+      <h1 id="ty-title">Received &mdash; I&rsquo;ll follow up directly.</h1>
+      <p id="ty-copy">I&rsquo;m Dustin at Barahbasha. If you just completed your R199 Preliminary Audit checkout, your 7-point Profit Leak Audit will be ready within the hour once I have your business name and Google listing details.</p>
+      <p>Send your Business Name or Google Business Profile link right now via WhatsApp or email <strong style="color:var(--gold2);">marketing@barahbasha.co.za</strong> so I can get started immediately.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://wa.me/27713793251?text=Hi%20Dustin%20(%40barahbasha)%20-%20Here%20are%20my%20business%20details%20for%20Barahbasha:" target="_blank" rel="noopener">Send Details on WhatsApp</a>
+        <a class="btn" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">TikTok @barahbasha.co.za</a>
+        <a class="btn" href="/">Back to Barahbasha</a>
       </div>
     </div>
   </main>
   <script>
     (function () {
-      const t = (new URLSearchParams(window.location.search).get("type") || "").toLowerCase();
+      var t = (new URLSearchParams(window.location.search).get("type") || "").toLowerCase();
+      var badge = document.getElementById("ty-badge");
+      var title = document.getElementById("ty-title");
+      var copy = document.getElementById("ty-copy");
+
       if (t === "interest") {
-        document.getElementById("ty-title").textContent = "Interest logged for your area.";
-        document.getElementById("ty-copy").textContent = "Thanks—I've logged your interest for your suburb or city. The giveaway car concept uses paid brand space with labeled QR codes, instant email vouchers, and competition entries that only count once redeemed in-store. If enough local interest builds in your area, I'll reach out directly.";
+        badge.textContent = "Interest Logged \u2022 Mall Car Concept";
+        title.textContent = "Interest logged for your area.";
+        copy.textContent = "Thanks\u2014I\u2019ve logged your interest for your suburb or city. The giveaway car concept uses paid brand space with labeled QR codes, instant email vouchers, and competition entries that only count once redeemed in-store. If enough local interest builds in your area, I\u2019ll reach out directly.";
+      } else if (t === "tiktok") {
+        badge.textContent = "Slot Request Received \u2022 @barahbasha.co.za";
+        title.textContent = "TikTok & Launch interest received.";
+        copy.textContent = "Thanks\u2014I\u2019ve received your details for @barahbasha.co.za and the Social Media Launch Service. I\u2019ll review your suburb and category and message you on WhatsApp to confirm filming availability.";
       }
     })();
   </script>
