@@ -1,0 +1,65 @@
+name: Generate Leak Clip & Voiceover
+
+on:
+  workflow_dispatch:
+    inputs:
+      business_name:
+        description: "Company / Business Name"
+        required: true
+        type: string
+      suburb:
+        description: "Suburb or City (e.g., Summerstrand, Walmer)"
+        required: true
+        type: string
+      leak_point:
+        description: "Main local visibility or review leak"
+        required: true
+        default: "Fewer recent reviews and incomplete listing details compared to nearby competitors."
+        type: string
+      cta_url:
+        description: "Destination link encoded into the final-frame QR code"
+        required: false
+        default: "https://barahbasha.co.za"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-leak-clip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Generate GIF and voiceover script in clips/
+        env:
+          BIZ_NAME: ${{ inputs.business_name }}
+          BIZ_SUBURB: ${{ inputs.suburb }}
+          LEAK_POINT: ${{ inputs.leak_point }}
+          CTA_URL: ${{ inputs.cta_url }}
+        run: |
+          mkdir -p clips
+          python generate_leak_gif.py
+
+      - name: Commit generated clip assets to clips/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clips/
+          if git diff --staged --quiet; then
+            echo "No new clip changes to commit."
+          else
+            git commit -m "Generate leak clip for ${{ inputs.business_name }}"
+            git push
+          fi
