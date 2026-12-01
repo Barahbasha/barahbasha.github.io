@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Barahbasha — We see what others miss | Google Business Audits &amp; Local Growth SA</title>
-<meta name="description" content="Barahbasha — 7-point Google Business Profile Profit Leak Audits (R199), Complimentary QR Review Stands, Review Watch, and TikTok @barahbasha.co.za local spotlights across South Africa.">
+<meta name="description" content="Barahbasha — 7-point Google Business Profile Profit Leak Audits (R199), Complimentary QR Review Stands, Review Watch, TikTok @barahbasha.co.za, and COHMUNITY cost-price grocery initiative.">
 <meta property="og:title" content="Barahbasha — We see what others miss">
-<meta property="og:description" content="Find out why your Google listing is losing customers—and fix it fast. Audits from R199, Complimentary QR Review Stands, and TikTok @barahbasha.co.za.">
+<meta property="og:description" content="Find out why your Google listing is losing customers—and fix it fast. Audits from R199, Complimentary QR Review Stands, TikTok @barahbasha.co.za, and COHMUNITY.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://barahbasha.co.za/">
 <meta property="og:image" content="https://barahbasha.co.za/barahbasha-og-image.jpg">
@@ -208,22 +208,23 @@ header{
 /* Focus Tabs */
 .tab-bar{
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(5,minmax(0,1fr));
   gap:10px;
   margin:22px 0 18px;
 }
-@media(max-width:760px){.tab-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:920px){.tab-bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.tab-bar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tab-btn{
   background:var(--surface);
   border:1px solid var(--line);
   color:var(--text);
   border-radius:14px;
-  padding:14px;
+  padding:13px;
   text-align:left;
   cursor:pointer;
   transition:border-color .15s,background .15s;
 }
-.tab-btn strong{display:block;font-size:15px;color:#fff}
+.tab-btn strong{display:block;font-size:14.5px;color:#fff}
 .tab-btn span{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 .tab-btn.active,.tab-btn:hover{
   border-color:var(--gold);
@@ -437,7 +438,8 @@ footer p{margin:6px 0}
     <a href="#qr-stand" data-tab-link="panel-qr">Free QR Review Stand</a>
     <a href="#tiktok" data-tab-link="panel-tiktok">TikTok @barahbasha.co.za &amp; Launch</a>
     <a href="#car-giveaway" data-tab-link="panel-car">Car Giveaway Concept</a>
-    <a href="#whatsapp">Contact &amp; Community</a>
+    <a href="#cohmunity" data-tab-link="panel-cohmunity">COHMUNITY Initiative</a>
+    <a href="#whatsapp">Contact</a>
   </nav>
 </header>
 
@@ -488,7 +490,11 @@ footer p{margin:6px 0}
   </button>
   <button class="tab-btn" role="tab" aria-selected="false" data-panel="panel-car">
     <strong>4. Car Giveaway</strong>
-    <span>Concept stage &bull; Register interest</span>
+    <span>Concept &bull; Register interest</span>
+  </button>
+  <button class="tab-btn" role="tab" aria-selected="false" data-panel="panel-cohmunity">
+    <strong>5. COHMUNITY</strong>
+    <span>Cost-price grocery initiative</span>
   </button>
 </div>
 
@@ -727,6 +733,70 @@ footer p{margin:6px 0}
   </div>
 </section>
 
+<!-- PANEL 5: COHMUNITY INITIATIVE -->
+<section class="section tab-panel hidden" id="panel-cohmunity">
+  <div id="cohmunity" class="section-head">
+    <h2>COHMUNITY Initiative</h2>
+    <p>Members-only cost-price grocery store vision &bull; Shopper registration &amp; WhatsApp updates</p>
+  </div>
+
+  <div class="qr-split">
+    <div class="card card--featured">
+      <span class="badge badge-gold">Strategy Stage &bull; Shopper Registrations Open</span>
+      <h3>A cost-price grocery store built for members.</h3>
+      <p>We envision a <strong>cost-price grocery store for members only</strong>&mdash;open to the public to walk in and shop, while <strong>only registered members benefit from true cost-price savings</strong> at the till.</p>
+      <p>Details, location, and membership structure are still being strategized. Right now we are logging early registrations from interested shoppers so we can measure demand by suburb and build around real households.</p>
+
+      <div class="steps">
+        <div class="step"><strong>1. Open to the Public</strong><br>Anyone can walk in and shop everyday groceries at regular shelf prices.</div>
+        <div class="step"><strong>2. Members Pay Cost Price</strong><br>Active COHMUNITY members unlock cost-price grocery benefits at checkout.</div>
+        <div class="step"><strong>3. Built With Local Demand</strong><br>Your registration helps shape where we launch first and what staples we stock.</div>
+      </div>
+
+      <div class="callout">
+        <strong>Follow WhatsApp @cohmunity:</strong> Register your details on the right to put your suburb on the map, then follow <strong>@cohmunity</strong> on WhatsApp to keep up to date with announcements as the rollout takes shape.
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+        <a class="btn" href="https://wa.me/27713793251?text=Hi%20COHMUNITY%20(%40cohmunity)%20-%20I%20want%20to%20follow%20updates%20on%20the%20cost-price%20grocery%20store" target="_blank" rel="noopener">Follow WhatsApp @cohmunity &#8599;</a>
+        <a class="btn btn-ghost" href="#cohmunity-form">Register Shopper Interest</a>
+      </div>
+    </div>
+
+    <div class="qrbox" id="cohmunity-form">
+      <h3>Register Interested Shopper</h3>
+      <p class="small">No payment or commitment. Takes 20 seconds so we can track demand in your suburb.</p>
+      <form action="https://formsubmit.co/marketing@barahbasha.co.za" method="POST">
+        <input type="hidden" name="_subject" value="COHMUNITY Initiative — Shopper Registration">
+        <input type="hidden" name="_next" value="https://barahbasha.co.za/thank-you.html?type=cohmunity">
+
+        <label for="coh-name">Your Name *</label>
+        <input id="coh-name" name="shopper_name" type="text" required placeholder="First &amp; last name">
+
+        <label for="coh-whatsapp">WhatsApp Number *</label>
+        <input id="coh-whatsapp" name="whatsapp" type="tel" required placeholder="071 000 0000">
+
+        <label for="coh-email">Email (Optional)</label>
+        <input id="coh-email" name="email" type="email" placeholder="you@example.co.za">
+
+        <label for="coh-suburb">Suburb / Area *</label>
+        <input id="coh-suburb" name="suburb" type="text" required placeholder="e.g. Summerstrand, Walmer, Newton Park">
+
+        <label for="coh-household">Household Size *</label>
+        <select id="coh-household" name="household_size" required>
+          <option value="">Choose&hellip;</option>
+          <option value="1-2 people">1&ndash;2 people</option>
+          <option value="3-4 people">3&ndash;4 people</option>
+          <option value="5+ people">5+ people</option>
+        </select>
+
+        <button class="btn form-submit" type="submit">Register Shopper Interest</button>
+      </form>
+      <p class="small" style="margin-top:10px;">After registering, follow <strong>@cohmunity</strong> on WhatsApp (<a href="https://wa.me/27713793251?text=Hi%20%40cohmunity%20-%20Please%20add%20me%20to%20COHMUNITY%20updates" target="_blank" rel="noopener">071 379 3251</a>) for official announcements. POPIA compliant; opt out anytime.</p>
+    </div>
+  </div>
+</section>
+
 <hr>
 
 <!-- ALWAYS-VISIBLE CONTACT, COMMUNITY & POPIA -->
@@ -755,8 +825,8 @@ footer p{margin:6px 0}
 
 <footer>
   <p><strong>BARAHBASHA</strong> &mdash; MALEIBA (Pty) Ltd T/A BARAHBASHA marketing &bull; Gqeberha (Port Elizabeth), South Africa</p>
-  <p>Email: <a href="mailto:marketing@barahbasha.co.za">marketing@barahbasha.co.za</a> &bull; WhatsApp: <a href="https://wa.me/27713793251" target="_blank" rel="noopener">071 379 3251 (@barahbasha)</a> &bull; TikTok: <a href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">@barahbasha.co.za</a></p>
-  <p>POPIA: We only contact businesses that gave consent or requested a QR stand or audit. <a href="https://forms.gle/MnkYJwKrze1kMuw1A" target="_blank" rel="noopener">Opt out anytime</a> &bull; <a href="mall-partner.html">Mall Partner Interest</a> &bull; <a href="thank-you.html">Thank you page</a></p>
+  <p>Email: <a href="mailto:marketing@barahbasha.co.za">marketing@barahbasha.co.za</a> &bull; WhatsApp: <a href="https://wa.me/27713793251" target="_blank" rel="noopener">071 379 3251 (@barahbasha / @cohmunity)</a> &bull; TikTok: <a href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">@barahbasha.co.za</a></p>
+  <p>POPIA: We only contact businesses and shoppers who gave consent or registered interest. <a href="https://forms.gle/MnkYJwKrze1kMuw1A" target="_blank" rel="noopener">Opt out anytime</a> &bull; <a href="mall-partner.html">Mall Partner Interest</a> &bull; <a href="thank-you.html">Thank you page</a></p>
 </footer>
 </div>
 
@@ -767,7 +837,7 @@ footer p{margin:6px 0}
 </div>
 
 <script>
-// Tab switching + direct hash routing (#audit, #qr-stand, #tiktok, #launch, #car-giveaway)
+// Tab switching + direct hash routing (#audit, #qr-stand, #tiktok, #launch, #car-giveaway, #cohmunity)
 (function(){
   var hashToPanel = {
     'audit': 'panel-audits',
@@ -779,7 +849,9 @@ footer p{margin:6px 0}
     'tiktok': 'panel-tiktok',
     'tiktok-register': 'panel-tiktok',
     'launch': 'panel-tiktok',
-    'car-giveaway': 'panel-car'
+    'car-giveaway': 'panel-car',
+    'cohmunity': 'panel-cohmunity',
+    'cohmunity-form': 'panel-cohmunity'
   };
 
   function activatePanel(panelId){
