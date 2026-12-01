@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Got It | Barahbasha</title>
-  <link rel="icon" href="barahbasha-logo-512.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="barahbasha-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="barahbasha-favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="barahbasha-apple-touch-180.png">
   <style>
     :root { --bg: #060e15; --card: #0c1924; --text: #f0f5f7; --muted: #9fb4c0; --line: #1f3947; --gold: #d4af37; --gold2: #f4d984; --teal: #0e7a6b; }
     * { box-sizing: border-box; }
@@ -28,9 +31,9 @@
       <span class="badge" id="ty-badge">Confirmed &bull; Barahbasha</span>
       <h1 id="ty-title">Received &mdash; I&rsquo;ll follow up directly.</h1>
       <p id="ty-copy">I&rsquo;m Dustin at Barahbasha. If you just completed your R199 Preliminary Audit checkout, your 7-point Profit Leak Audit will be ready within the hour once I have your business name and Google listing details.</p>
-      <p>Send your Business Name or Google Business Profile link right now via WhatsApp or email <strong style="color:var(--gold2);">marketing@barahbasha.co.za</strong> so I can get started immediately.</p>
+      <p id="ty-sub">Send your Business Name or Google Business Profile link right now via WhatsApp or email <strong style="color:var(--gold2);">marketing@barahbasha.co.za</strong> so I can get started immediately.</p>
       <div class="actions">
-        <a class="btn primary" href="https://wa.me/27713793251?text=Hi%20Dustin%20(%40barahbasha)%20-%20Here%20are%20my%20business%20details%20for%20Barahbasha:" target="_blank" rel="noopener">Send Details on WhatsApp</a>
+        <a class="btn primary" id="ty-primary-btn" href="https://wa.me/27713793251?text=Hi%20Dustin%20(%40barahbasha)%20-%20Here%20are%20my%20business%20details%20for%20Barahbasha:" target="_blank" rel="noopener">Send Details on WhatsApp</a>
         <a class="btn" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">TikTok @barahbasha.co.za</a>
         <a class="btn" href="/">Back to Barahbasha</a>
       </div>
@@ -42,6 +45,8 @@
       var badge = document.getElementById("ty-badge");
       var title = document.getElementById("ty-title");
       var copy = document.getElementById("ty-copy");
+      var sub = document.getElementById("ty-sub");
+      var primaryBtn = document.getElementById("ty-primary-btn");
 
       if (t === "interest") {
         badge.textContent = "Interest Logged \u2022 Mall Car Concept";
@@ -51,6 +56,13 @@
         badge.textContent = "Slot Request Received \u2022 @barahbasha.co.za";
         title.textContent = "TikTok & Launch interest received.";
         copy.textContent = "Thanks\u2014I\u2019ve received your details for @barahbasha.co.za and the Social Media Launch Service. I\u2019ll review your suburb and category and message you on WhatsApp to confirm filming availability.";
+      } else if (t === "cohmunity") {
+        badge.textContent = "Shopper Registered \u2022 COHMUNITY Initiative";
+        title.textContent = "You\u2019re on the COHMUNITY list.";
+        copy.textContent = "Thanks for registering your interest in our members-only cost-price grocery store initiative. Your suburb has been logged as we finalize the launch strategy.";
+        sub.innerHTML = "Follow <strong style=\"color:var(--gold2);\">@cohmunity</strong> on WhatsApp (<strong style=\"color:var(--gold2);\">071 379 3251</strong>) now to stay up to date with rollout announcements and membership updates.";
+        primaryBtn.textContent = "Follow WhatsApp @cohmunity";
+        primaryBtn.href = "https://wa.me/27713793251?text=Hi%20COHMUNITY%20(%40cohmunity)%20-%20I%20just%20registered%20and%20want%20to%20follow%20updates";
       }
     })();
   </script>
