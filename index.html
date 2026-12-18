@@ -46,7 +46,7 @@
   --ok:#35c48b;--text:#f0f5f7;--muted:#9fb4c0;--line:#1f3947;--radius:16px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:76px}
+html{scroll-behavior:smooth;overflow-x:hidden;scroll-padding-top:68px}
 body{margin:0;background:radial-gradient(circle at 15% 0%,#0d2536 0%,var(--bg) 48%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.6;overflow-x:hidden;padding-bottom:76px}
 a{color:var(--gold2);text-underline-offset:3px}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
@@ -58,12 +58,18 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .brand p{margin:4px 0 0;color:var(--muted);font-size:13px}
 .tagline{color:var(--gold2);font-weight:700}
 .header-cta{display:flex;gap:8px;flex-wrap:wrap}
-.topnav-wrap{position:sticky;top:0;z-index:40;background:rgba(6,14,21,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -20px;padding:10px 20px}
+.topnav-wrap{position:sticky;top:0;z-index:40;background:rgba(6,14,21,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin:0 -20px;padding:10px 20px}
 .topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-width:760px){
+  .topnav-wrap{margin:0 -16px;padding:9px 16px}
+  .topnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:6px}
+  .topnav::-webkit-scrollbar{display:none}
+  .topnav a{flex:0 0 auto;white-space:nowrap;padding:6px 12px;font-size:12px}
+}
 .topnav a{background:var(--surface);border:1px solid var(--line);color:var(--text);text-decoration:none;padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;transition:border-color .15s,color .15s,background .15s}
 .topnav a:hover{border-color:var(--gold);color:var(--gold2);background:rgba(212,175,55,.08)}
 .hero{background:linear-gradient(135deg,#0e293a 0%,#09212c 55%,#0a362c 100%);border:1px solid var(--line);border-radius:20px;padding:34px;margin:22px 0;display:grid;grid-template-columns:1.22fr .95fr;gap:28px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.28)}
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding:24px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding:22px;margin:16px 0}}
 .eyebrow{display:inline-flex;align-items:center;gap:6px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.45);color:var(--gold2);font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
 .hero h2{margin:0 0 12px;font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.7px}
 .hero p{margin:0 0 16px;color:#d6e4e9;font-size:16px}
@@ -82,7 +88,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:14px;pa
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--gold)}
 .btn-ghost:hover{background:rgba(212,175,55,.12)}
 .btn-small{padding:9px 14px;font-size:13px}
-.section{margin:42px 0}
+.section{margin:40px 0}
+@media(max-width:600px){.section{margin:28px 0}}
 .section-head{margin-bottom:18px}
 .section-head h2{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.18;letter-spacing:-.3px}
 .section-head p{margin:0;color:var(--muted);font-size:15px;max-width:740px}
@@ -119,8 +126,9 @@ ul.checks li::before{content:"✓";position:absolute;left:0;color:var(--gold2);f
 @media(max-width:760px){.path{grid-template-columns:1fr}}
 .step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px}
 .step strong{color:var(--gold2)}
-.creative-strip{background:linear-gradient(135deg,#0c2231 0%,#0b1a25 55%,#0b2b27 100%);border:1px solid var(--line);border-radius:20px;padding:26px}
-@media(max-width:620px){.creative-strip{padding:18px}}
+.creative-hub{background:linear-gradient(135deg,#0f2a3a,#0b131b,#0a362c);border:1px solid var(--gold);border-radius:20px;padding:26px}
+@media(max-width:620px){.creative-hub{padding:18px}}
+.subpanel{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px}
 .qr-split{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
 @media(max-width:820px){.qr-split{grid-template-columns:1fr}}
 .qrbox{background:var(--surface2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
@@ -130,20 +138,21 @@ label{display:block;font-size:13px;color:var(--muted);font-weight:700}
 .form-submit{margin-top:4px;width:100%}
 .callout{border:1px solid var(--gold);border-radius:14px;padding:16px 18px;background:rgba(212,175,55,.07);margin:16px 0;font-size:14.5px}
 .small{font-size:13px;color:var(--muted)}
-.tiktok-hub{background:linear-gradient(135deg,#0f2a3a,#0b131b,#0a362c);border:1px solid var(--gold);border-radius:18px;padding:24px}
-.clip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.clip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 @media(max-width:760px){.clip-grid{grid-template-columns:1fr}}
 .clip{background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.clip-thumb{background:var(--surface2);padding:24px 14px;text-align:center;font-size:30px}
+.clip-thumb{background:var(--surface2);padding:22px 14px;text-align:center;font-size:30px}
 .clip-body{padding:14px;display:flex;flex-direction:column;flex:1}
 .clip-body h4{margin:6px 0 4px;font-size:16px}
 .clip-body p{margin:4px 0;color:var(--muted);font-size:13px}
 .clip-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:10px}
-.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .filter-btn{background:transparent;border:1px solid var(--gold);color:var(--text);padding:7px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:13px;transition:background .15s,color .15s}
 .filter-btn.active,.filter-btn:hover{background:var(--gold);color:#081219}
 .hidden{display:none!important}
 .pill{display:inline-block;align-self:flex-start;background:rgba(212,175,55,.15);border:1px solid var(--gold);color:var(--gold2);padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
+details.disclosure{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+details.disclosure summary{cursor:pointer;font-weight:800;color:var(--gold2);font-size:14px}
 .mobile-bar{position:fixed;bottom:0;left:0;right:0;background:rgba(6,14,21,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 14px;display:none;gap:10px;z-index:50}
 @media(max-width:760px){.mobile-bar{display:flex}}
 .mobile-bar .btn{flex:1;padding:13px 12px;font-size:14px}
@@ -172,12 +181,11 @@ footer p{margin:6px 0}
 <div class="topnav-wrap">
   <nav class="topnav" aria-label="Main sections">
     <a href="#results">Results</a>
-    <a href="#audit">Pricing</a>
-    <a href="#creative-content">Creative Content</a>
+    <a href="#audit">Audits &amp; Pricing</a>
+    <a href="#creative-content">Video &amp; TikTok</a>
     <a href="#growth-path">Growth Path</a>
     <a href="#social-proof">Trust</a>
-    <a href="#qr-stand">QR Review Stand</a>
-    <a href="#tiktok">TikTok</a>
+    <a href="#qr-stand">QR Stand</a>
     <a href="#cohmunity">COHMUNITY</a>
     <a href="#whatsapp">Contact</a>
   </nav>
@@ -188,7 +196,7 @@ footer p{margin:6px 0}
   <div>
     <div class="eyebrow">Gqeberha &bull; South Africa &bull; January 2027 intake</div>
     <h2>Stop losing customers to competitors who show up first.</h2>
-    <p>Your Google Business Profile can win the next local search—or send that customer straight to another business. Barahbasha finds the gaps holding you back and gives you a clear route to stronger local visibility, more reviews, scroll-stopping promo videos, and more customer enquiries.</p>
+    <p>Fix your Google Business Profile visibility first—then back it up with 1080p promo videos, WhatsApp flyers, and local TikTok features that turn nearby searches into enquiries.</p>
     <div class="trustline">
       <span>Only 15 January spots available</span>
       <span>Prices increase February 1, 2027</span>
@@ -196,7 +204,7 @@ footer p{margin:6px 0}
     </div>
     <div class="hero-actions">
       <a class="btn" href="#audit">Book Your January Spot</a>
-      <a class="btn btn-ghost" href="#creative-content">See Video Packages</a>
+      <a class="btn btn-ghost" href="#creative-content">See Video &amp; TikTok</a>
     </div>
     <p class="hero-meta">Gqeberha, Eastern Cape &bull; WhatsApp: <a href="https://wa.me/27713793251" target="_blank" rel="noopener">071 379 3251</a> &bull; <a href="mailto:marketing@barahbasha.co.za">marketing@barahbasha.co.za</a></p>
   </div>
@@ -232,7 +240,7 @@ footer p{margin:6px 0}
 <section class="section" id="audit" aria-labelledby="pricing-heading">
   <div class="section-head">
     <h2 id="pricing-heading">Choose the level of growth you’re ready to lead.</h2>
-    <p>Three clear ways to close visibility gaps. Book in January before prices increase February 1, 2027.</p>
+    <p>Start with your Google Business Profile leaks (R399–R12,000), or jump straight to <a href="#creative-content">1080p promo video packages</a> if your listing is already solid.</p>
   </div>
   <div class="grid">
     <article class="card card--featured" id="audit-prelim">
@@ -302,12 +310,17 @@ footer p{margin:6px 0}
 </section>
 
 <section class="section" id="creative-content" aria-labelledby="creative-heading">
-  <div class="creative-strip">
+  <div class="creative-hub" id="tiktok">
     <div class="section-head">
-      <div class="eyebrow">New Service &bull; For Any Business</div>
-      <h2 id="creative-heading">1080p AI Creative Content &amp; Promo Videos.</h2>
-      <p>Turn your weekly specials, products, and services into sharp 1080p vertical reels, ads, and WhatsApp flyers—ready for TikTok, Instagram, Facebook, and WhatsApp Status without a costly studio shoot.</p>
+      <div class="eyebrow">Creative Content &amp; TikTok Hub &bull; For Any Business</div>
+      <h2 id="creative-heading">1080p AI Creative Content, Promo Videos &amp; Launch Features.</h2>
+      <p>Turn your weekly specials, products, and services into sharp 1080p vertical reels, WhatsApp flyers, and local features on <strong>@barahbasha.co.za</strong>—without a costly studio shoot.</p>
     </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px;">
+      <a class="btn" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Follow @barahbasha.co.za &#8599;</a>
+      <a class="btn btn-ghost" href="#tiktok-register">Register Launch Interest</a>
+    </div>
+
     <div class="grid">
       <article class="card">
         <span class="badge">One-Off Test</span>
@@ -354,7 +367,62 @@ footer p{margin:6px 0}
         <a class="btn card-cta" href="https://wa.me/27713793251?text=Hi%20Dustin%20-%20I%20want%20to%20enquire%20about%20the%20Campaign%20%26%20Character%20Pack%20(R5%2C500%2Fmonth)" target="_blank" rel="noopener">Enquire About Campaign Pack</a>
       </article>
     </div>
-    <div class="callout" style="margin-bottom:0;"><strong>Built for accuracy &amp; commercial use:</strong> We generate clean visual scenes and motion using AI tools, then manually overlay your <strong>real product photos, business logo, and exact Rand prices</strong> so every advert stays 100% accurate. Delivered ready to post across all your business channels.</div>
+
+    <div class="callout"><strong>Built for accuracy &amp; commercial use:</strong> We generate clean visual scenes and motion using AI tools, then manually overlay your <strong>real product photos, business logo, and exact Rand prices</strong> so every advert stays 100% accurate.</div>
+
+    <details class="disclosure" id="launch">
+      <summary>One-Off Launch Workflow &amp; Portfolio Terms (Film 15 min &rarr; Build 48h &rarr; Launch 7d)</summary>
+      <div class="path">
+        <div class="step"><strong>1. FILM — 15 MINUTES</strong><br>We capture your shop, product, or service and shape a brief around your business name, suburb, and offer.</div>
+        <div class="step"><strong>2. BUILD — 48 HOURS</strong><br>We edit your footage, write captions, and create a custom jingle using a commercial-use beat.</div>
+        <div class="step"><strong>3. LAUNCH — WITHIN 7 DAYS</strong><br>Your feature goes to @barahbasha.co.za, and you receive MP4 files for your own channels.</div>
+      </div>
+      <ul class="checks">
+        <li>1 x 30-second vertical video (9:16) and 1 x square version (1:1)</li>
+        <li>1 x custom jingle built around your business name, suburb, and offer</li>
+        <li>1 x complimentary QR Review Stand and 7-point audit checklist</li>
+        <li>1 revision round for spelling, offer wording, or suburb details</li>
+      </ul>
+      <p class="small" style="margin:8px 0 0;"><strong>Selected launch opportunities:</strong> Complimentary launch may be available for qualifying businesses willing to credit “Made by Barahbasha / @barahbasha.co.za” and allow a 30-day portfolio display. Availability is confirmed individually; you retain ownership of your video.</p>
+    </details>
+
+    <div class="subpanel">
+      <h3 style="margin:0 0 4px;">Local business video formats</h3>
+      <div class="filter-row" role="group" aria-label="Filter clips">
+        <button class="filter-btn active" data-filter="all">All Businesses</button>
+        <button class="filter-btn" data-filter="food">Food &amp; Cafe</button>
+        <button class="filter-btn" data-filter="beauty">Beauty &amp; Salon</button>
+        <button class="filter-btn" data-filter="stay">Stay &amp; Travel</button>
+        <button class="filter-btn" data-filter="services">Services</button>
+      </div>
+      <div class="clip-grid">
+        <article class="clip" data-cat="food"><div class="clip-thumb">&#9749;</div><div class="clip-body"><span class="pill">FOOD &amp; CAFE</span><h4>Local Cafe Spotlight</h4><p>30-second walkthrough featuring your suburb and signature item.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
+        <article class="clip" data-cat="beauty"><div class="clip-thumb">&#128135;</div><div class="clip-body"><span class="pill">BEAUTY &amp; SALON</span><h4>Hair &amp; Beauty Studio</h4><p>30-second transformation with your booking details and location.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
+        <article class="clip" data-cat="stay"><div class="clip-thumb">&#127969;</div><div class="clip-body"><span class="pill">STAY &amp; TRAVEL</span><h4>Guesthouse Tour</h4><p>Room and courtyard tour aimed at visitors planning their next stay.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
+        <article class="clip" data-cat="services"><div class="clip-thumb">&#128295;</div><div class="clip-body"><span class="pill">SERVICES</span><h4>Local Trade &amp; Repair</h4><p>A quick spotlight on your service, turnaround, and local area.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
+        <article class="clip" data-cat="food"><div class="clip-thumb">&#127828;</div><div class="clip-body"><span class="pill">FOOD &amp; CAFE</span><h4>Takeaway &amp; Kota Spot</h4><p>Menu close-ups and daily specials that make the next visit an easy choice.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
+        <article class="clip" data-cat="beauty"><div class="clip-thumb">&#128133;</div><div class="clip-body"><span class="pill">OPEN SLOT</span><h4>Your Business Here</h4><p>Register your business to discuss a feature on @barahbasha.co.za.</p><div class="clip-actions"><a class="btn btn-small" href="#tiktok-register">Claim a Spot</a></div></div></article>
+      </div>
+    </div>
+
+    <div id="tiktok-register" class="subpanel">
+      <h3 style="margin:0 0 4px;">Register your business interest.</h3>
+      <p class="small">No payment is taken here. Submit your details and we’ll contact you to confirm availability.</p>
+      <form action="https://formsubmit.co/marketing@barahbasha.co.za" method="POST">
+        <input type="hidden" name="_subject" value="Barahbasha TikTok @barahbasha.co.za & Launch Interest">
+        <input type="hidden" name="_next" value="https://barahbasha.co.za/thank-you.html?type=tiktok">
+        <label for="tk-business">Business Name *</label><input id="tk-business" name="business_name" type="text" required placeholder="Exactly as on your sign">
+        <label for="tk-owner">Owner Name *</label><input id="tk-owner" name="owner_name" type="text" required placeholder="Who we meet">
+        <label for="tk-suburb">Suburb *</label><input id="tk-suburb" name="suburb" type="text" required placeholder="e.g. Summerstrand">
+        <label for="tk-category">Category *</label><select id="tk-category" name="category" required><option value="">Choose&hellip;</option><option>Food &amp; Cafe</option><option>Beauty &amp; Salon</option><option>Stay &amp; Travel</option><option>Services</option><option>Other</option></select>
+        <label for="tk-offer">Main Offer — 1 line *</label><input id="tk-offer" name="main_offer" type="text" required placeholder="e.g. Fresh baked goods, same-day appointments">
+        <label for="tk-whatsapp">WhatsApp *</label><input id="tk-whatsapp" name="whatsapp" type="tel" required placeholder="071 000 0000">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <button class="btn" type="submit">Submit Slot Interest</button>
+          <a class="btn btn-ghost" href="https://wa.me/27713793251?text=Hi%20Dustin%20-%20I%20want%20to%20register%20interest%20for%20TikTok%20and%20Launch" target="_blank" rel="noopener">Message on WhatsApp</a>
+        </div>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -429,7 +497,7 @@ footer p{margin:6px 0}
   <div class="qr-split">
     <div class="qrbox">
       <p><strong>Complimentary QR Review Stand</strong> &mdash; submit the form and we’ll prepare your stand and confirm delivery or collection details.</p>
-      <form action="https://docs.google.com/forms/d/e/1FAIpQLSddqdsWnlytm5eXyyl5HXC63Db1i1mmwNyzr3Kn7Btvq_877w/formResponse" method="post" target="_blank" rel="noopener">
+      <form id="qr-form" action="https://docs.google.com/forms/d/e/1FAIpQLSddqdsWnlytm5eXyyl5HXC63Db1i1mmwNyzr3Kn7Btvq_877w/formResponse" method="post" target="_blank" rel="noopener">
         <label for="business-name">Business Name *</label>
         <input id="business-name" name="entry.1756108162" type="text" required placeholder="Your business name">
         <label for="phone-whatsapp">Phone / WhatsApp *</label>
@@ -448,6 +516,7 @@ footer p{margin:6px 0}
         </select>
         <button class="btn form-submit" type="submit">Request My QR Review Stand</button>
       </form>
+      <p id="qr-status" class="small hidden" style="margin-top:10px;color:var(--ok);font-weight:700;">Submitted in a new tab. If you need immediate confirmation, WhatsApp 071 379 3251.</p>
       <p class="small" style="margin-top:10px;">POPIA: Your details are used to prepare your stand and communicate about it. Opt out anytime.</p>
     </div>
     <aside class="stand-preview" aria-label="QR Stand Preview">
@@ -467,72 +536,6 @@ footer p{margin:6px 0}
       </svg>
       <p class="small" style="margin:8px 0 0;"><strong>Counter-ready stand</strong><br>Custom-linked straight to your Google review screen.</p>
     </aside>
-  </div>
-</section>
-
-<section class="section" id="tiktok">
-  <div class="tiktok-hub">
-    <div class="section-head">
-      <h2>Put your business in front of local viewers.</h2>
-      <p>Join the local discovery hub on <strong>@barahbasha.co.za</strong> and give nearby customers another way to find your business.</p>
-    </div>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-      <a class="btn" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Follow @barahbasha.co.za &#8599;</a>
-      <a class="btn btn-ghost" href="#tiktok-register">Register Business Interest</a>
-    </div>
-    <h3 style="margin-top:20px;">Local business video formats</h3>
-    <div class="filter-row" role="group" aria-label="Filter clips">
-      <button class="filter-btn active" data-filter="all">All Businesses</button>
-      <button class="filter-btn" data-filter="food">Food &amp; Cafe</button>
-      <button class="filter-btn" data-filter="beauty">Beauty &amp; Salon</button>
-      <button class="filter-btn" data-filter="stay">Stay &amp; Travel</button>
-      <button class="filter-btn" data-filter="services">Services</button>
-    </div>
-    <div class="clip-grid">
-      <article class="clip" data-cat="food"><div class="clip-thumb">&#9749;</div><div class="clip-body"><span class="pill">FOOD &amp; CAFE</span><h4>Local Cafe Spotlight</h4><p>30-second walkthrough featuring your suburb and signature item.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
-      <article class="clip" data-cat="beauty"><div class="clip-thumb">&#128135;</div><div class="clip-body"><span class="pill">BEAUTY &amp; SALON</span><h4>Hair &amp; Beauty Studio</h4><p>30-second transformation with your booking details and location.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
-      <article class="clip" data-cat="stay"><div class="clip-thumb">&#127969;</div><div class="clip-body"><span class="pill">STAY &amp; TRAVEL</span><h4>Guesthouse Tour</h4><p>Room and courtyard tour aimed at visitors planning their next stay.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
-      <article class="clip" data-cat="services"><div class="clip-thumb">&#128295;</div><div class="clip-body"><span class="pill">SERVICES</span><h4>Local Trade &amp; Repair</h4><p>A quick spotlight on your service, turnaround, and local area.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
-      <article class="clip" data-cat="food"><div class="clip-thumb">&#127828;</div><div class="clip-body"><span class="pill">FOOD &amp; CAFE</span><h4>Takeaway &amp; Kota Spot</h4><p>Menu close-ups and daily specials that make the next visit an easy choice.</p><div class="clip-actions"><a class="btn btn-small btn-ghost" href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">Watch on TikTok</a><a class="btn btn-small" href="#tiktok-register">Book Format</a></div></div></article>
-      <article class="clip" data-cat="beauty"><div class="clip-thumb">&#128133;</div><div class="clip-body"><span class="pill">OPEN SLOT</span><h4>Your Business Here</h4><p>Register your business to discuss a feature on @barahbasha.co.za.</p><div class="clip-actions"><a class="btn btn-small" href="#tiktok-register">Claim a Spot</a></div></div></article>
-    </div>
-  </div>
-
-  <div id="launch" class="qrbox" style="margin-top:20px;">
-    <span class="badge badge-gold">One-Off Launch &bull; No Monthly Lock-In</span>
-    <h3 style="margin:12px 0 6px;">Launch with strong content. Own your files.</h3>
-    <p>We create a sharp, local-first video package that helps your business show up across TikTok, Reels, and Google Business Profile.</p>
-    <div class="path">
-      <div class="step"><strong>1. FILM — 15 MINUTES</strong><br>We capture your shop, product, or service and shape a brief around your business name, suburb, and offer.</div>
-      <div class="step"><strong>2. BUILD — 48 HOURS</strong><br>We edit your footage, write captions, and create a custom jingle using a commercial-use beat.</div>
-      <div class="step"><strong>3. LAUNCH — WITHIN 7 DAYS</strong><br>Your feature goes to @barahbasha.co.za, and you receive MP4 files for your own channels.</div>
-    </div>
-    <ul class="checks">
-      <li>1 x 30-second vertical video (9:16) and 1 x square version (1:1)</li>
-      <li>1 x custom jingle built around your business name, suburb, and offer</li>
-      <li>1 x complimentary QR Review Stand and 7-point audit checklist</li>
-      <li>1 revision round for spelling, offer wording, or suburb details</li>
-    </ul>
-    <div class="callout"><strong>Selected launch opportunities:</strong> Complimentary launch may be available for qualifying businesses willing to credit “Made by Barahbasha / @barahbasha.co.za” and allow a 30-day portfolio display. Availability is confirmed individually; you retain ownership of your video.</div>
-  </div>
-
-  <div id="tiktok-register" class="qrbox" style="margin-top:18px;">
-    <h3>Register your business interest.</h3>
-    <p class="small">No payment is taken here. Submit your details and we’ll contact you to confirm availability.</p>
-    <form action="https://formsubmit.co/marketing@barahbasha.co.za" method="POST">
-      <input type="hidden" name="_subject" value="Barahbasha TikTok @barahbasha.co.za & Launch Interest">
-      <input type="hidden" name="_next" value="https://barahbasha.co.za/thank-you.html?type=tiktok">
-      <label for="tk-business">Business Name *</label><input id="tk-business" name="business_name" type="text" required placeholder="Exactly as on your sign">
-      <label for="tk-owner">Owner Name *</label><input id="tk-owner" name="owner_name" type="text" required placeholder="Who we meet">
-      <label for="tk-suburb">Suburb *</label><input id="tk-suburb" name="suburb" type="text" required placeholder="e.g. Summerstrand">
-      <label for="tk-category">Category *</label><select id="tk-category" name="category" required><option value="">Choose&hellip;</option><option>Food &amp; Cafe</option><option>Beauty &amp; Salon</option><option>Stay &amp; Travel</option><option>Services</option><option>Other</option></select>
-      <label for="tk-offer">Main Offer — 1 line *</label><input id="tk-offer" name="main_offer" type="text" required placeholder="e.g. Fresh baked goods, same-day appointments">
-      <label for="tk-whatsapp">WhatsApp *</label><input id="tk-whatsapp" name="whatsapp" type="tel" required placeholder="071 000 0000">
-      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
-        <button class="btn" type="submit">Submit Slot Interest</button>
-        <a class="btn btn-ghost" href="https://wa.me/27713793251?text=Hi%20Dustin%20-%20I%20want%20to%20register%20interest%20for%20TikTok%20and%20Launch" target="_blank" rel="noopener">Message on WhatsApp</a>
-      </div>
-    </form>
   </div>
 </section>
 
@@ -653,6 +656,13 @@ document.querySelectorAll('.filter-btn').forEach(function(btn){
     });
   });
 });
+var qrForm=document.getElementById('qr-form');
+var qrStatus=document.getElementById('qr-status');
+if(qrForm&&qrStatus){
+  qrForm.addEventListener('submit',function(){
+    qrStatus.classList.remove('hidden');
+  });
+}
 </script>
 </body>
 </html>
