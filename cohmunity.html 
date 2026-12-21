@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060e15">
+  <title>COHMUNITY | A More Transparent Grocery Model, Built Together</title>
+  <meta name="description" content="Help shape COHMUNITY, a members-only cost-plus grocery vision for Gqeberha. Members will pay supplier cost plus a transparent 6% operational mark-up, alongside a monthly membership fee. Register your suburb with zero commitment.">
+  <link rel="canonical" href="https://barahbasha.co.za/cohmunity.html">
+  <meta property="og:title" content="COHMUNITY | A transparent cost-plus grocery model">
+  <meta property="og:description" content="Help shape a members-only grocery vision with supplier-cost pricing plus a transparent 6% operational mark-up, alongside a monthly membership fee. No payment or commitment to register.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://barahbasha.co.za/cohmunity.html">
+  <meta property="og:image" content="https://barahbasha.co.za/barahbasha-og-image.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="barahbasha-favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="barahbasha-favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="barahbasha-apple-touch-180.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "COHMUNITY",
+    "description": "A members-only cost-plus grocery store vision being developed for local households in Gqeberha, Eastern Cape. Member product pricing is planned at supplier cost plus a 6% operational mark-up, alongside a monthly membership fee.",
+    "url": "https://barahbasha.co.za/cohmunity.html",
+    "email": "marketing@barahbasha.co.za",
+    "telephone": "+27713793251",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Gqeberha",
+      "addressRegion": "Eastern Cape",
+      "addressCountry": "ZA"
+    },
+    "parentOrganization": {
+      "@type": "Organization",
+      "name": "MALEIBA (Pty) Ltd T/A BARAHBASHA marketing"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #060e15;
+      --surface: #0c1924;
+      --surface2: #112332;
+      --surface3: #162d40;
+      --gold: #d4af37;
+      --gold2: #f4d984;
+      --teal: #0e7a6b;
+      --danger: #e05a5a;
+      --ok: #35c48b;
+      --text: #f0f5f7;
+      --muted: #9fb4c0;
+      --line: #1f3947;
+      --radius: 16px;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body {
+      margin: 0;
+      padding-bottom: 82px;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 15% 0%, #0d2536 0%, var(--bg) 48%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--gold2); text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--gold2);
+      outline-offset: 3px;
+    }
+    .wrap { width: min(1120px, 100%); margin-inline: auto; padding: 16px 20px; }
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .co-badge {
+      display: grid;
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--surface3), var(--surface));
+      box-shadow: inset 0 0 0 4px rgb(212 175 55 / 9%);
+      color: var(--gold2);
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+    .brand h1 { margin: 0; font-size: 23px; letter-spacing: .8px; line-height: 1.15; }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .header-cta { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+    .topnav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      margin-inline: -20px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--line);
+      background: rgb(6 14 21 / 94%);
+      backdrop-filter: blur(10px);
+    }
+    .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .topnav a {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .topnav a:hover { border-color: var(--gold); color: var(--gold2); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .9fr);
+      align-items: center;
+      gap: 28px;
+      margin: 22px 0;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(135deg, #0e293a 0%, #09212c 55%, #0a362c 100%);
+      box-shadow: 0 18px 40px rgb(0 0 0 / 28%);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 5px 12px;
+      border: 1px solid rgb(212 175 55 / 45%);
+      border-radius: 999px;
+      background: rgb(212 175 55 / 14%);
+      color: var(--gold2);
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+    .hero h2 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 50px); line-height: 1.08; letter-spacing: -.7px; }
+    .hero p { margin: 0 0 16px; color: #d6e4e9; font-size: 16px; }
+    .hero-actions, .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .hero-meta { margin-top: 14px !important; color: var(--muted) !important; font-size: 13px !important; }
+    .trustline { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+    .trustline span {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgb(6 14 21 / 45%);
+      color: #e5edf0;
+      font-size: 12px;
+      font-weight: 750;
+    }
+    .proof-card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--bg);
+      box-shadow: 0 16px 36px rgb(0 0 0 / 35%);
+    }
+    .proof-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .proof-head strong { font-size: 15px; }
+    .roadmap { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .roadmap li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--surface);
+      font-size: 13px;
+    }
+    .roadmap li span:first-child { font-weight: 650; }
+    .status {
+      display: inline-block;
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border: 1px solid rgb(53 196 139 / 35%);
+      border-radius: 999px;
+      background: rgb(53 196 139 / 11%);
+      color: var(--ok);
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .status-planning { border-color: rgb(212 175 55 / 40%); background: rgb(212 175 55 / 10%); color: var(--gold2); }
+    .status-pending { border-color: var(--line); background: var(--surface2); color: var(--muted); }
+    .proof-foot { margin: 12px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 13px 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #081219;
+      cursor: pointer;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      transition: background .15s, transform .12s;
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--gold2); }
+    .btn-ghost { border-color: var(--gold); background: transparent; color: var(--text); }
+    .btn-ghost:hover { background: rgb(212 175 55 / 12%); }
+    .btn-small { padding: 9px 14px; font-size: 13px; }
+    .section { margin: 42px 0; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 { margin: 0 0 6px; font-size: clamp(25px, 4vw, 34px); line-height: 1.18; letter-spacing: -.3px; }
+    .section-head p { max-width: 780px; margin: 0; color: var(--muted); font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgb(212 175 55 / 55%); }
+    .card--featured { border-color: var(--gold); box-shadow: 0 0 0 1px rgb(212 175 55 / 28%), 0 14px 30px rgb(0 0 0 / 24%); }
+    .card h3 { margin: 10px 0 6px; font-size: 20px; line-height: 1.25; }
+    .card p { margin: 6px 0; color: var(--muted); font-size: 14px; }
+    .step-number {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgb(212 175 55 / 55%);
+      border-radius: 12px;
+      background: rgb(212 175 55 / 12%);
+      color: var(--gold2);
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .checks { margin: 12px 0; padding: 0; list-style: none; }
+    .checks li { position: relative; margin: 8px 0; padding-left: 22px; color: #dce8ed; font-size: 14px; }
+    .checks li::before { position: absolute; left: 0; color: var(--gold2); content: "✓"; font-weight: 900; }
+    .callout {
+      margin: 18px 0;
+      padding: 17px 19px;
+      border: 1px solid var(--gold);
+      border-radius: 14px;
+      background: rgb(212 175 55 / 7%);
+      font-size: 14px;
+    }
+    .callout strong { color: var(--gold2); }
+    .form-card, .contact-card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .form-card h3, .contact-card h3 { margin: 0 0 6px; font-size: 21px; }
+    .form-intro, .contact-card > p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    label { display: block; margin: 12px 0 5px; color: #dce8ed; font-size: 13px; font-weight: 750; }
+    input, select {
+      width: 100%;
+      min-height: 46px;
+      margin: 0;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+    input::placeholder { color: #718996; opacity: 1; }
+    select:invalid { color: #718996; }
+    .form-submit { width: 100%; margin-top: 17px; }
+    .privacy-note { margin: 11px 0 0; color: var(--muted); font-size: 12px; }
+    .contact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 100%;
+      background: linear-gradient(145deg, var(--surface2), var(--surface));
+    }
+    .contact-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 12px;
+      place-items: center;
+      border: 1px solid rgb(14 122 107 / 55%);
+      border-radius: 14px;
+      background: rgb(14 122 107 / 16%);
+      color: var(--ok);
+      font-size: 21px;
+      font-weight: 900;
+    }
+    .contact-links { display: grid; gap: 10px; margin: 10px 0 20px; }
+    .contact-link {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 4px 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: var(--bg);
+      text-decoration: none;
+    }
+    .contact-link span:first-child { color: var(--muted); font-size: 12px; }
+    .contact-link span:last-child { color: var(--gold2); font-weight: 750; }
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item {
+      padding: 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    details.faq-item[open] { border-color: rgb(212 175 55 / 55%); }
+    details.faq-item summary {
+      position: relative;
+      padding: 16px 28px 16px 0;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 800;
+      list-style: none;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      position: absolute;
+      top: 14px;
+      right: 0;
+      color: var(--gold2);
+      content: "+";
+      font-size: 22px;
+      line-height: 1;
+    }
+    details.faq-item[open] summary::after { content: "−"; }
+    details.faq-item p { margin: 0; padding: 0 0 17px; color: var(--muted); font-size: 14px; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    footer p { margin: 6px 0; }
+    footer strong { color: var(--text); }
+    .mobile-bar {
+      position: fixed;
+      z-index: 50;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: none;
+      gap: 10px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--line);
+      background: rgb(6 14 21 / 96%);
+      backdrop-filter: blur(8px);
+    }
+    .mobile-bar .btn { flex: 1; padding: 12px 8px; font-size: 13px; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr 1fr; padding: 26px; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .wrap { padding: 12px 16px; }
+      .site-header { align-items: flex-start; flex-direction: column; }
+      .header-cta { justify-content: flex-start; }
+      .topnav-wrap { margin-inline: -16px; padding: 9px 16px; }
+      .topnav { flex-wrap: nowrap; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+      .topnav::-webkit-scrollbar { display: none; }
+      .topnav a { padding: 6px 12px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; margin: 16px 0; padding: 22px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .section { margin: 32px 0; }
+      .mobile-bar { display: flex; }
+    }
+    @media (max-width: 520px) {
+      .co-badge { width: 48px; height: 48px; font-size: 17px; }
+      .brand h1 { font-size: 20px; }
+      .brand p { max-width: 290px; font-size: 12px; }
+      .header-cta .btn { flex: 1; }
+      .proof-card, .form-card, .contact-card { padding: 19px; }
+      .roadmap li { align-items: flex-start; flex-direction: column; gap: 7px; }
+      .card { padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="COHMUNITY home">
+        <span class="co-badge" aria-hidden="true">CO</span>
+        <span>
+          <h1>COHMUNITY</h1>
+          <p>Members-only cost-plus grocery vision &bull; Gqeberha, Eastern Cape</p>
+        </span>
+      </a>
+      <div class="header-cta">
+        <a class="btn btn-small btn-ghost" href="index.html">&larr; Barahbasha Main Site</a>
+        <a class="btn btn-small" href="#register">Register Suburb Interest</a>
+      </div>
+    </header>
+
+    <div class="topnav-wrap">
+      <nav class="topnav" aria-label="Main sections">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#register">Register Interest</a>
+        <a href="#faq">Questions</a>
+        <a href="#updates">WhatsApp Updates</a>
+        <a href="index.html">Barahbasha B2B</a>
+      </nav>
+    </div>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <span class="eyebrow">Strategy Stage &bull; Shopper Registrations Open</span>
+          <h2 id="hero-title">Build a better-value grocery option together.</h2>
+          <p>COHMUNITY is building a more transparent way to shop for everyday essentials: a <strong>members-only cost-plus grocery model</strong> where member product prices are planned at supplier cost plus a clear 6% operational mark-up, alongside a monthly membership fee. Register your suburb and household size—with zero commitment—to help shape where the first store launches.</p>
+          <div class="trustline" aria-label="Registration details">
+            <span>No payment required</span>
+            <span>Suburb demand mapping</span>
+            <span>POPIA compliant</span>
+          </div>
+          <div class="hero-actions">
+            <a class="btn" href="#register">Register Shopper Interest</a>
+            <a class="btn btn-ghost" href="https://wa.me/27713793251?text=Hi%20%40cohmunity%20-%20I%20want%20to%20follow%20COHMUNITY%20grocery%20store%20updates" target="_blank" rel="noopener noreferrer">WhatsApp Updates</a>
+          </div>
+          <p class="hero-meta">A local initiative for Gqeberha and the Eastern Cape &bull; <a href="mailto:marketing@barahbasha.co.za">marketing@barahbasha.co.za</a></p>
+        </div>
+
+        <aside class="proof-card" aria-labelledby="roadmap-title">
+          <div class="proof-head">
+            <strong id="roadmap-title">Project Roadmap Snapshot</strong>
+            <span class="status status-planning">Strategy Stage</span>
+          </div>
+          <ul class="roadmap">
+            <li><span>Suburb &amp; household tracking</span><span class="status">Open Now</span></li>
+            <li><span>Staple basket priority list</span><span class="status status-planning">Collecting</span></li>
+            <li><span>First store location selection</span><span class="status status-planning">In Planning</span></li>
+            <li><span>Membership fee &amp; launch date</span><span class="status status-pending">To Be Announced</span></li>
+          </ul>
+          <p class="proof-foot">Your registration helps us understand where local households want better value.</p>
+        </aside>
+      </section>
+
+      <section class="section" id="how-it-works" aria-labelledby="how-heading">
+        <div class="section-head">
+          <h2 id="how-heading">How the COHMUNITY vision works</h2>
+          <p>A proposed model designed to keep everyday essentials accessible while building around the needs of local households.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Open to the Public</h3>
+            <p>Anyone can walk in and shop everyday household groceries at regular shelf prices without needing a membership.</p>
+          </article>
+          <article class="card card--featured">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Cost-Price Checkout</h3>
+            <p>Active members will pay supplier cost plus a transparent 6% operational mark-up on essential groceries and household staples, alongside a separate monthly membership fee.</p>
+          </article>
+          <article class="card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Built With Local Demand</h3>
+            <p>Registrations map household demand by suburb so the first store launches where families need value most.</p>
+          </article>
+        </div>
+        <div class="callout">
+          <strong>Transparency Note:</strong> COHMUNITY is in the strategy and demand-validation stage. The planned model is supplier cost plus a 6% product mark-up for operational costs, with a separate monthly membership fee. No membership fees are collected yet; amounts and full terms will be shared before launch. Registering carries zero obligation.
+        </div>
+      </section>
+
+      <section class="section" id="register" aria-labelledby="register-heading">
+        <div class="section-head">
+          <h2 id="register-heading">Register your suburb and household interest</h2>
+          <p>Share a few details to help map local demand. This is an expression of interest only—there is no payment or commitment.</p>
+        </div>
+        <div class="grid-2">
+          <div class="form-card">
+            <h3>Shopper Interest Registration</h3>
+            <p class="form-intro">Tell us where you live and how many people are in your household.</p>
+            <form action="https://formsubmit.co/marketing@barahbasha.co.za" method="POST">
+              <input type="hidden" name="_subject" value="COHMUNITY Shopper Interest Registration">
+              <input type="hidden" name="_next" value="https://barahbasha.co.za/thank-you.html?type=cohmunity">
+
+              <label for="shopper-name">Your Name *</label>
+              <input id="shopper-name" name="shopper_name" type="text" autocomplete="name" required>
+
+              <label for="shopper-whatsapp">WhatsApp Number *</label>
+              <input id="shopper-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required>
+
+              <label for="shopper-email">Email (Optional)</label>
+              <input id="shopper-email" name="email" type="email" autocomplete="email">
+
+              <label for="shopper-suburb">Suburb / Area *</label>
+              <input id="shopper-suburb" name="suburb" type="text" placeholder="e.g. Algoa Park, Summerstrand, Newton Park" autocomplete="address-level2" required>
+
+              <label for="household-size">Household Size *</label>
+              <select id="household-size" name="household_size" required>
+                <option value="" selected disabled>Choose household size</option>
+                <option value="1-2 people">1–2 people</option>
+                <option value="3-4 people">3–4 people</option>
+                <option value="5+ people">5+ people</option>
+              </select>
+
+              <button class="btn form-submit" type="submit">Register Shopper Interest</button>
+              <p class="privacy-note">POPIA: Your details will be used to understand local demand and contact you about COHMUNITY updates. Registration is voluntary, no payment is taken, and you may request removal of your information at any time.</p>
+            </form>
+          </div>
+
+          <aside class="contact-card" id="updates" aria-labelledby="updates-heading">
+            <div class="contact-icon" aria-hidden="true">↗</div>
+            <h3 id="updates-heading">Follow @cohmunity on WhatsApp</h3>
+            <p>Ask a question, share your thoughts, or follow updates as the grocery store vision develops. We’ll share announcements as plans progress.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="https://wa.me/27713793251?text=Hi%20%40cohmunity%20-%20I%20want%20to%20follow%20COHMUNITY%20grocery%20store%20updates" target="_blank" rel="noopener noreferrer">
+                <span>WhatsApp</span>
+                <span>071 379 3251</span>
+              </a>
+              <a class="contact-link" href="mailto:marketing@barahbasha.co.za">
+                <span>Email</span>
+                <span>marketing@barahbasha.co.za</span>
+              </a>
+            </div>
+            <a class="btn btn-ghost" href="https://wa.me/27713793251?text=Hi%20%40cohmunity%20-%20I%20want%20to%20follow%20COHMUNITY%20grocery%20store%20updates" target="_blank" rel="noopener noreferrer">Follow COHMUNITY Updates</a>
+            <p class="privacy-note">You can contact us directly if you have a question about your registration or personal information.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="section-head">
+          <h2 id="faq-heading">Questions about COHMUNITY</h2>
+          <p>What to know about the vision and current registration stage.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Does registering cost anything right now?</summary>
+            <p>Registration is 100% free and carries zero obligation. No fees are collected until a location and launch date are confirmed.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How will member pricing and the monthly fee work?</summary>
+            <p>Walk-in shoppers pay regular retail shelf prices. Active members will pay the supplier cost plus a transparent 6% mark-up on each product to contribute toward operational costs, as well as a separate monthly membership fee. The monthly fee amount and full membership terms will be announced before launch; no fees are being collected now.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Where will the first COHMUNITY store open?</summary>
+            <p>Suburbs across Gqeberha and the Eastern Cape with the strongest verified household registrations will be prioritized first. The location is still being planned.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are you a local supplier or wholesaler looking to partner?</summary>
+            <p>Contact <a href="mailto:marketing@barahbasha.co.za">marketing@barahbasha.co.za</a> or WhatsApp <a href="https://wa.me/27713793251" target="_blank" rel="noopener noreferrer">071 379 3251</a> to discuss a potential partnership.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>COHMUNITY</strong> &mdash; An initiative by MALEIBA (Pty) Ltd T/A BARAHBASHA marketing &bull; Gqeberha, Eastern Cape, South Africa</p>
+      <p>Email: <a href="mailto:marketing@barahbasha.co.za">marketing@barahbasha.co.za</a> &bull; WhatsApp: <a href="https://wa.me/27713793251" target="_blank" rel="noopener noreferrer">071 379 3251</a> &bull; <a href="index.html">Barahbasha Main Site</a></p>
+      <p>POPIA: Registration is voluntary. Your details are used to map household demand and share relevant COHMUNITY updates. You may request access, correction, or deletion of your personal information by contacting us.</p>
+    </footer>
+  </div>
+
+  <div class="mobile-bar" role="region" aria-label="Quick registration actions">
+    <a class="btn" href="#register">Register Suburb</a>
+    <a class="btn btn-ghost" href="https://wa.me/27713793251?text=Hi%20%40cohmunity%20-%20I%20want%20to%20follow%20COHMUNITY%20grocery%20store%20updates" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </div>
+</body>
+</html>
