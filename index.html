@@ -15,25 +15,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --ink:#07131f;--ink2:#0b1d2b;--panel:#102536;--panel2:#132c3d;
-      --teal:#39d6c2;--teal2:#8af0df;--gold:#e8bd70;--white:#f4f7f8;
-      --muted:#a9bbc5;--line:rgba(190,220,228,.14);--max:1160px;
-      --radius:22px;--shadow:0 24px 70px rgba(0,0,0,.28)
-    }
-    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    :root{--ink:#07131f;--ink2:#0b1d2b;--panel:#102536;--panel2:#132c3d;--teal:#39d6c2;--teal2:#8af0df;--gold:#e8bd70;--white:#f4f7f8;--muted:#a9bbc5;--line:rgba(190,220,228,.14);--max:1160px;--radius:22px;--shadow:0 24px 70px rgba(0,0,0,.28)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
     body{margin:0;background:var(--ink);color:var(--white);font-family:"DM Sans",sans-serif;line-height:1.6}
-    a{color:inherit;text-decoration:none} button,input,textarea,select{font:inherit}
+    a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
     .wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
     .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
     .eyebrow:before{content:"";width:24px;height:1px;background:var(--teal)}
     h1,h2,h3,.brand{font-family:Manrope,sans-serif;letter-spacing:-.045em}
-    h1{font-size:clamp(3rem,7.3vw,6.6rem);line-height:.99;margin:24px 0 24px;font-weight:800;max-width:850px}
+    h1{font-size:clamp(3rem,7.3vw,6.6rem);line-height:.99;margin:24px 0;font-weight:800;max-width:850px}
     h2{font-size:clamp(2.2rem,4.5vw,4rem);line-height:1.05;margin:16px 0}
     h3{font-size:1.35rem;line-height:1.2;margin:0 0 10px}
     p{color:var(--muted);margin:0 0 18px}
     .gradient{background:linear-gradient(100deg,var(--white) 8%,var(--teal) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:999px;font-weight:700;border:1px solid transparent;transition:.2s ease;cursor:pointer}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:999px;font-weight:700;border:1px solid transparent;transition:.2s ease;cursor:pointer;background:none;color:inherit}
     .btn:hover{transform:translateY(-2px)}
     .btn-primary{background:var(--teal);color:#05201f;box-shadow:0 10px 30px rgba(57,214,194,.16)}
     .btn-ghost{border-color:rgba(220,240,244,.24);color:var(--white);background:rgba(255,255,255,.025)}
@@ -41,29 +36,8 @@
     .topbar{position:sticky;top:0;z-index:20;background:rgba(7,19,31,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
     .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{font-size:1.25rem;font-weight:800;letter-spacing:.12em;display:flex;align-items:center;gap:12px}
-
-    /* Safe circular badge wrapper for WebView */
-    .brand-badge{
-      width:44px;
-      height:44px;
-      flex:none;
-      border-radius:50%;
-      border:1.5px solid var(--gold);
-      background:#050d15;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      overflow:hidden;
-      box-shadow:0 0 12px rgba(232,189,112,.35);
-    }
-    .brand-badge img{
-      width:100%;
-      height:100%;
-      display:block;
-      object-fit:contain;
-      clip-path:circle(48% at 50% 50%);
-    }
-
+    .brand-badge{width:44px;height:44px;flex:none;border-radius:50%;border:1.5px solid var(--gold);background:#050d15;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 12px rgba(232,189,112,.35)}
+    .brand-badge img{width:100%;height:100%;display:block;object-fit:contain;clip-path:circle(48% at 50% 50%)}
     .brand small{display:block;font:600 .54rem "DM Sans";letter-spacing:.22em;color:var(--muted);margin-top:-3px}
     .navlinks{display:flex;align-items:center;gap:27px;color:#c1cfd5;font-size:.9rem}
     .navlinks a:hover{color:var(--teal)}
@@ -78,15 +52,7 @@
     .visual-card:before{content:"";position:absolute;width:290px;height:290px;right:-70px;top:-70px;border-radius:50%;background:radial-gradient(circle,rgba(57,214,194,.28),transparent 68%)}
     .visual-top{display:flex;justify-content:space-between;align-items:center;color:#a9c0c8;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase}
     .orb-scene{height:300px;position:relative;display:grid;place-items:center;margin:15px 0}
-    .hero-logo{
-      width:220px;
-      height:220px;
-      display:block;
-      object-fit:contain;
-      position:relative;
-      z-index:2;
-      clip-path:circle(48% at 50% 50%);
-    }
+    .hero-logo{width:220px;height:220px;display:block;object-fit:contain;position:relative;z-index:2;clip-path:circle(48% at 50% 50%)}
     .orbit{position:absolute;width:285px;height:115px;border:1px solid rgba(138,240,223,.45);border-radius:50%;transform:rotate(-25deg)}
     .orbit:after{content:"";position:absolute;width:8px;height:8px;background:var(--gold);border-radius:50%;top:14px;left:45px;box-shadow:0 0 18px var(--gold)}
     .scene-label{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#b7d0d4;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
@@ -159,40 +125,34 @@
     .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
     .footer-links{display:flex;gap:20px;flex-wrap:wrap}
     .disclaimer{font-size:.76rem;color:#718894;max-width:780px;margin-top:18px}
-    @media(max-width:900px){
-      .hero-grid,.feature-grid,.local-grid,.contact-box{grid-template-columns:1fr}
-      .hero{padding:80px 0 65px}.visual-card{min-height:420px}
-      .services{grid-template-columns:repeat(2,1fr)}.pricing-grid{grid-template-columns:1fr 1fr}
-      .pricing-grid .price-card:last-child{grid-column:1/-1}
-      .showcase{grid-template-columns:1fr 1fr}.show-card:first-child{grid-column:1/-1}
-      .process{grid-template-columns:repeat(2,1fr)}
-    }
-    @media(max-width:650px){
-      .wrap{width:min(var(--max),calc(100% - 32px))}
-      .nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px 25px;background:#091925;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}
-      .navlinks.open{display:flex}.navlinks .btn{width:100%}
-      h1{font-size:clamp(2.8rem,15vw,4.5rem)}
-      section{padding:74px 0}.services,.pricing-grid,.process,.showcase{grid-template-columns:1fr}
-      .pricing-grid .price-card:last-child,.show-card:first-child{grid-column:auto}
-      .visual-card{min-height:390px;padding:18px}.orb-scene{height:250px}.hero-logo{width:175px;height:175px}
-      .deliverables{grid-template-columns:1fr}.ticker-inner{justify-content:center;text-align:center}
-      .contact-box{padding:25px}.footer-inner{display:block}.footer-links{margin-top:15px}
-    }
+    /* ===== INTAKE MODAL ===== */
+    .modal-overlay{position:fixed;inset:0;background:rgba(3,10,17,.86);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:9999;padding:16px}
+    .modal-overlay.open{display:flex}
+    .modal{background:linear-gradient(150deg,#102637,#0b1b28);border:1px solid rgba(57,214,194,.45);border-radius:24px;max-width:480px;width:100%;max-height:92vh;overflow:auto;padding:30px 28px;position:relative;box-shadow:var(--shadow)}
+    .modal h2{font-size:1.9rem;margin:10px 36px 6px 0}
+    .modal .lead{font-size:.95rem;margin-bottom:8px}
+    .modal-close{position:absolute;top:12px;right:16px;background:none;border:0;color:var(--teal2);font-size:30px;cursor:pointer;line-height:1}
+    .modal label{display:block;font-weight:700;font-size:.9rem;margin:16px 0 6px;color:#dbe7e9}
+    .modal input,.modal select{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:#07131f;color:var(--white);font-size:16px}
+    .modal input:focus,.modal select:focus{outline:2px solid rgba(57,214,194,.55);border-color:transparent}
+    .modal .btn{width:100%;margin-top:22px}
+    .modal-error{display:none;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.55);color:#ffd9d9;padding:10px 12px;border-radius:12px;margin-top:16px;font-size:.88rem}
+    .modal-fine{font-size:.76rem;color:#849aa5;text-align:center;margin:12px 0 0}
+    @media(max-width:900px){.hero-grid,.feature-grid,.local-grid,.contact-box{grid-template-columns:1fr}.hero{padding:80px 0 65px}.visual-card{min-height:420px}.services{grid-template-columns:repeat(2,1fr)}.pricing-grid{grid-template-columns:1fr 1fr}.pricing-grid .price-card:last-child{grid-column:1/-1}.showcase{grid-template-columns:1fr 1fr}.show-card:first-child{grid-column:1/-1}.process{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:650px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:68px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:20px 24px 25px;background:#091925;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:17px}.navlinks.open{display:flex}.navlinks .btn{width:100%}h1{font-size:clamp(2.8rem,15vw,4.5rem)}section{padding:74px 0}.services,.pricing-grid,.process,.showcase{grid-template-columns:1fr}.pricing-grid .price-card:last-child,.show-card:first-child{grid-column:auto}.visual-card{min-height:390px;padding:18px}.orb-scene{height:250px}.hero-logo{width:175px;height:175px}.deliverables{grid-template-columns:1fr}.ticker-inner{justify-content:center;text-align:center}.contact-box{padding:25px}.footer-inner{display:block}.footer-links{margin-top:15px}.modal{padding:24px 20px}}
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="Barahbasha home">
-        <span class="brand-badge">
-          <img src="barahbasha-logo-512.png?v=4" alt="Barahbasha Logo">
-        </span>
+        <span class="brand-badge"><img src="barahbasha-logo-512.png?v=4" alt="Barahbasha Logo"></span>
         <span>BARAHBASHA<small>WE SEE WHAT OTHERS MISS.</small></span>
       </a>
       <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navlinks">Menu</button>
       <nav class="navlinks" id="navlinks">
         <a href="#services">What we do</a><a href="#concept">Why Barahbasha</a><a href="#pricing">Packages</a><a href="#local">Local visibility</a><a href="#terms">Terms</a>
-        <a class="btn btn-primary btn-small" href="#contact">Start a project ↗</a>
+        <button class="btn btn-primary btn-small" data-open-modal data-offer="Creative Concept Sprint — R650">Start a project ↗</button>
       </nav>
     </div>
   </header>
@@ -260,7 +220,7 @@
           </div>
           <div class="price">R650 <small>once-off Concept Sprint</small></div>
           <p class="note">Includes a digital concept document. Finished video production is quoted separately. The concept fee can be credited toward a qualifying video package if you upgrade within 7 days.</p>
-          <a class="btn btn-primary" href="https://wa.me/27713793251?text=Hi%20Barahbasha%2C%20I%27d%20like%20to%20book%20a%20Creative%20Concept%20Sprint." target="_blank" rel="noopener">Book a Concept Sprint ↗</a>
+          <button class="btn btn-primary" data-open-modal data-offer="Creative Concept Sprint — R650">Book a Concept Sprint ↗</button>
         </div>
       </div>
     </section>
@@ -284,17 +244,17 @@
           <article class="price-card">
             <div class="popular">The starting point</div><h3>Creative Concept Sprint</h3><div class="price">R650</div><p>For the business that has something to say but needs the right angle and exact direction.</p>
             <ul><li>One campaign concept</li><li>Creative direction and storyboard</li><li>Three precision production prompts</li><li>Caption, hook and CTA</li><li>One consolidated revision</li></ul>
-            <a class="btn btn-ghost" href="https://wa.me/27713793251?text=Hi%2C%20I%27m%20interested%20in%20the%20R650%20Creative%20Concept%20Sprint." target="_blank" rel="noopener">Choose this package ↗</a>
+            <button class="btn btn-ghost" data-open-modal data-offer="Creative Concept Sprint — R650">Choose this package ↗</button>
           </article>
           <article class="price-card featured">
             <div class="popular">Most popular next step</div><h3>AI Social Ad</h3><div class="price">R1,850</div><p>For a business ready to turn a strong idea into a polished short-form ad.</p>
             <ul><li>One 15–30 second vertical video</li><li>Creative direction and script</li><li>Expertly prompted AI visual production</li><li>Caption and call to action</li><li>One consolidated revision</li></ul>
-            <a class="btn btn-primary" href="https://wa.me/27713793251?text=Hi%2C%20I%27m%20interested%20in%20the%20AI%20Social%20Ad%20package." target="_blank" rel="noopener">Create my ad ↗</a>
+            <button class="btn btn-primary" data-open-modal data-offer="AI Social Ad — R1,850">Create my ad ↗</button>
           </article>
           <article class="price-card">
             <div class="popular">Keep showing up</div><h3>Content Starter</h3><div class="price">R3,950 <small>/ month</small></div><p>For businesses that want a repeatable monthly content rhythm.</p>
             <ul><li>Four short-form videos</li><li>Four creative angles</li><li>Captions and hooks</li><li>Suggested posting order</li><li>One revision round per batch</li></ul>
-            <a class="btn btn-ghost" href="https://wa.me/27713793251?text=Hi%2C%20I%27d%20like%20details%20about%20the%20monthly%20Social%20Content%20Batch." target="_blank" rel="noopener">Plan my content ↗</a>
+            <button class="btn btn-ghost" data-open-modal data-offer="Content Starter — R3,950/month">Plan my content ↗</button>
           </article>
         </div>
 
@@ -314,7 +274,7 @@
           <h2>Creative gets attention. <span class="gradient">Visibility helps customers find you.</span></h2>
           <p>Alongside creative campaigns, Barahbasha helps local businesses improve the basics of their Google presence — from profile setup and information checks to review processes and practical optimisation.</p>
           <p>It's a separate service, but it works naturally with content: help people notice you, then make it easier for them to find you.</p>
-          <a class="btn btn-ghost" href="https://wa.me/27713793251?text=Hi%20Barahbasha%2C%20I%27d%20like%20help%20with%20my%20Google%20Business%20Profile." target="_blank" rel="noopener">Ask about local visibility ↗</a>
+          <button class="btn btn-ghost" data-open-modal data-offer="Google Business Profile Audit — R650">Ask about local visibility ↗</button>
         </div>
         <div class="local-panel">
           <div class="eyebrow">Local visibility support</div>
@@ -360,7 +320,7 @@
             <span class="eyebrow">Let's make something memorable</span>
             <h2>Your business has a story. <span class="gradient">Let's give it a visual.</span></h2>
             <p>Tell us what you sell, who you want to reach and what you'd like people to remember. We'll help you find the right starting point.</p>
-            <a class="btn btn-primary" href="https://wa.me/27713793251?text=Hi%20Barahbasha%2C%20I%27d%20like%20to%20discuss%20a%20creative%20project." target="_blank" rel="noopener">Start a WhatsApp conversation ↗</a>
+            <button class="btn btn-primary" data-open-modal data-offer="Creative Concept Sprint — R650">Start a WhatsApp conversation ↗</button>
           </div>
           <div class="contact-links">
             <a class="contact-link" href="mailto:marketing@barahbasha.co.za"><span>Email</span><span>marketing@barahbasha.co.za ↗</span></a>
@@ -418,9 +378,7 @@
     <div class="wrap">
       <div class="footer-inner">
         <a class="brand" href="#home" aria-label="Barahbasha home">
-          <span class="brand-badge">
-            <img src="barahbasha-logo-512.png?v=4" alt="Barahbasha Logo">
-          </span>
+          <span class="brand-badge"><img src="barahbasha-logo-512.png?v=4" alt="Barahbasha Logo"></span>
           <span>BARAHBASHA<small>WE SEE WHAT OTHERS MISS.</small></span>
         </a>
         <div class="footer-links"><a href="#services">Services</a><a href="#pricing">Packages</a><a href="#contact">Contact</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a><a href="https://www.tiktok.com/@barahbasha.co.za" target="_blank" rel="noopener">TikTok</a></div>
@@ -429,6 +387,40 @@
       <p class="disclaimer">Legal supplier: MALEIBA (Pty) Ltd trading as BARAHBASHA marketing. Company registration number: 2021/830211/07. Registered office and address for service: 1C Ferguson Maisonettes, 1 Nicoll Street, Ferguson Township, Eastern Cape, 6001. Business / public contact address: 54 Boekenhout Road, Algoa Park, Gqeberha, Eastern Cape, South Africa. MALEIBA (Pty) Ltd is not VAT registered and does not charge VAT. Google, TikTok and other platform names are trademarks of their respective owners; Barahbasha is independent of those platforms.</p>
     </div>
   </footer>
+
+  <!-- ===== INTAKE MODAL ===== -->
+  <div class="modal-overlay" id="startModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      <span class="eyebrow">Start here</span>
+      <h2 id="modalTitle">Tell us who you are.</h2>
+      <p class="lead">We open WhatsApp with everything filled in — you just press send.</p>
+      <form id="startForm" novalidate>
+        <label for="businessName">Business Name *</label>
+        <input id="businessName" type="text" placeholder="e.g. Smith Plumbing" autocomplete="organization" required>
+        <label for="ownerName">Owner Name *</label>
+        <input id="ownerName" type="text" placeholder="e.g. John Smith" autocomplete="name" required>
+        <label for="offer">I want</label>
+        <select id="offer">
+          <option>Creative Concept Sprint — R650</option>
+          <option>AI Social Ad — R1,850</option>
+          <option>Content Starter — R3,950/month</option>
+          <option>3-Video Campaign Pack — R4,500</option>
+          <option>Content Growth — R6,950/month</option>
+          <option>Google Business Profile Audit — R650</option>
+          <option>Google Business Profile Setup — R1,950</option>
+          <option>Local Visibility Care — R850/month</option>
+          <option>Complimentary QR Review Stand</option>
+          <option>General Enquiry</option>
+        </select>
+        <label for="area">Area / Suburb</label>
+        <input id="area" type="text" placeholder="e.g. Summerstrand, Gqeberha">
+        <div class="modal-error" id="formError">Please fill in Business Name and Owner Name.</div>
+        <button type="submit" class="btn btn-primary">Continue on WhatsApp ↗</button>
+        <p class="modal-fine">No spam. Your details go only to Barahbasha on WhatsApp.</p>
+      </form>
+    </div>
+  </div>
 
   <script>
     const menuBtn = document.getElementById('menuBtn');
@@ -442,6 +434,46 @@
       menuBtn.setAttribute('aria-expanded', 'false');
     }));
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    /* ===== INTAKE MODAL ===== */
+    (function(){
+      var overlay=document.getElementById('startModal');
+      var form=document.getElementById('startForm');
+      var error=document.getElementById('formError');
+      var offer=document.getElementById('offer');
+      function openModal(selected){
+        if(selected) offer.value=selected;
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden','false');
+        document.body.style.overflow='hidden';
+        navlinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+        setTimeout(function(){document.getElementById('businessName').focus();},50);
+      }
+      function closeModal(){
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden','true');
+        document.body.style.overflow='';
+      }
+      document.querySelectorAll('[data-open-modal]').forEach(function(btn){
+        btn.addEventListener('click',function(){openModal(btn.getAttribute('data-offer'));});
+      });
+      document.getElementById('closeModal').addEventListener('click',closeModal);
+      overlay.addEventListener('click',function(e){if(e.target===overlay)closeModal();});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+      form.addEventListener('submit',function(e){
+        e.preventDefault();
+        var business=document.getElementById('businessName').value.trim();
+        var owner=document.getElementById('ownerName').value.trim();
+        var area=document.getElementById('area').value.trim();
+        if(!business||!owner){error.style.display='block';return;}
+        error.style.display='none';
+        var lines=['Hi Barahbasha, I want to start.','','Business Name: '+business,'Owner Name: '+owner,'Offer: '+offer.value];
+        if(area) lines.push('Area: '+area);
+        window.open('https://wa.me/27713793251?text='+encodeURIComponent(lines.join('\n')),'_blank','noopener');
+        closeModal();
+      });
+    })();
   </script>
 </body>
 </html>
